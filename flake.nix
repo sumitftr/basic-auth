@@ -24,7 +24,7 @@
       
       rustBuildInputs = (with pkgs; [ openssl libiconv pkg-config ])
         ++ pkgs.lib.optionals pkgs.stdenv.isLinux (with pkgs; [
-          pkg-config openssl glib gtk3 libsoup_3 webkitgtk_4_1 xdotool cairo pango gdk-pixbuf atk wasm-bindgen-cli_0_2_108
+          pkg-config openssl glib gtk3 libsoup_3 webkitgtk_4_1 cairo pango gdk-pixbuf atk
         ])
         ++ pkgs.lib.optionals pkgs.stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [
           SystemConfiguration IOKit Carbon WebKit Security Cocoa
@@ -32,13 +32,12 @@
       
     in {
       devShells.default = pkgs.mkShell {
-        name = "chessreed";
+        name = "axum-dioxus";
         buildInputs = rustBuildInputs ++ [ pkgs.stdenv.cc.cc.lib ];
         nativeBuildInputs = with pkgs; [
           rustToolchain
-          wasm-bindgen-cli_0_2_108
-          dioxus-cli
           tailwindcss_4
+          binaryen
         ];
         
         shellHook = pkgs.lib.optionalString pkgs.stdenv.isLinux ''
@@ -51,7 +50,9 @@
           export CC=${pkgs.stdenv.cc}/bin/cc
           export CXX=${pkgs.stdenv.cc}/bin/c++
           
-          sudo ${pkgs.iptables}/bin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT 2>/dev/null || true
+          cargo install dioxus-cli --version 0.7.9 --locked
+          cargo install sqlx-cli --version 0.9.0 --locked
+          # sudo ${pkgs.iptables}/bin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT 2>/dev/null || true
         '' + pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
           export DYLD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath rustBuildInputs}:$DYLD_LIBRARY_PATH
         '';

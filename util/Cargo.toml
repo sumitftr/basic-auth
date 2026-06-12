@@ -8,7 +8,7 @@ license.workspace = true
 readme.workspace = true
 
 [dependencies]
-shared = { path = "../shared"}
+shared = { workspace = true }
 
 axum = { workspace = true }
 base64 = { workspace = true }
@@ -24,9 +24,6 @@ time = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }
-
-[dev-dependencies]
-dotenv = { workspace = true }
 
 [lints]
 workspace = true

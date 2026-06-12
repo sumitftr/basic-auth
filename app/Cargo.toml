@@ -8,8 +8,8 @@ license.workspace = true
 readme.workspace = true
 
 [dependencies]
-ui = { path = "../ui" }
-server = { path = "../server", optional = true }
+ui = { workspace = true }
+server = { workspace = true, optional = true }
 
 axum = { workspace = true, optional = true }
 dioxus = { workspace = true }
@@ -23,7 +23,6 @@ workspace = true
 
 [features]
 default = []
-backend = ["dep:server", "dep:tokio", "dep:axum", "dep:tracing-subscriber"]
 server = ["dioxus/server", "dep:server", "dep:tokio", "dep:axum", "dep:tracing-subscriber"]
 web = ["dioxus/web"]
 desktop = ["dioxus/desktop"]

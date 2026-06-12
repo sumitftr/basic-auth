@@ -8,9 +8,9 @@ license.workspace = true
 readme.workspace = true
 
 [dependencies]
-database = { path = "../database" }
-shared = { path = "../shared" }
-util = { path = "../util" }
+database = { workspace = true }
+shared = { workspace = true }
+util = { workspace = true }
 
 axum = { workspace = true }
 axum-extra = { workspace = true }

@@ -8,18 +8,25 @@ default-members = [ "app" ]
 version = "0.1.0"
 edition = "2024"
 authors = ["Sumit Modak <sumitftr@proton.me>"]
-repository = "https://github.com/sumitftr/stronghold"
+repository = "https://codeberg.org/sumitftr/axum-dioxus"
 license = "MIT"
 readme = "README.md"
 
 [workspace.dependencies]
+components = { path = "./components" }
+database = { path = "./database" }
+server = { path = "./server"}
+shared = { path = "./shared" }
+ui = { path = "./ui" }
+util = { path = "./util" }
+
 axum       = { version = "0.8", features = ["http2", "macros", "multipart", "ws"] }
 axum-extra = { version = "0.12", features = ["erased-json"] }
 base64     = { version = "0.22" }
 bytes      = { version = "1" }
 const-hex  = { version = "1.17", features = ["alloc"] }
 celes      = { version = "2" }
-dioxus     = { version = "0.7.3", features = ["router", "fullstack", "cli-config"] }
+dioxus     = { version = "0.7", features = ["router", "fullstack", "cli-config"] }
 dotenv     = { version = "0.15" }
 hmac       = { version = "0.12" }
 lettre     = { version = "0.11", features = ["tokio1-rustls", "tokio1-native-tls", "ring", "webpki-roots"] }

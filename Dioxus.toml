@@ -1,8 +1,8 @@
 [application]
-name = "stronghold"
+name = "axum-dioxus"
 
 [web.app]
-title = "stronghold" # HTML title tag content
+title = "axum-dioxus" # HTML title tag content
 
 [web.resource] # include `assets` in web platform
 style = [] # Additional CSS style files

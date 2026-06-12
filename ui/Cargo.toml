@@ -8,8 +8,8 @@ license.workspace = true
 readme.workspace = true
 
 [dependencies]
-components = { path = "../components" }
-shared = { path = "../shared" }
+components = { workspace = true }
+shared = { workspace = true }
 
 dioxus = { workspace = true }
 
