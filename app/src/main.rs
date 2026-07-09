@@ -48,7 +48,7 @@ fn App() -> Element {
         }
         document::Stylesheet { href: THEME_CSS }
 
-        Router::<ui::Route> {}
+        Router::<pages::Route> {}
     }
 }
 

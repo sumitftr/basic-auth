@@ -8,7 +8,7 @@ license.workspace = true
 readme.workspace = true
 
 [dependencies]
-ui = { workspace = true }
+pages = { workspace = true }
 server = { workspace = true, optional = true }
 
 axum = { workspace = true, optional = true }

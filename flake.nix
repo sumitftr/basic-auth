@@ -24,7 +24,7 @@
       
       rustBuildInputs = (with pkgs; [ openssl libiconv pkg-config ])
         ++ pkgs.lib.optionals pkgs.stdenv.isLinux (with pkgs; [
-          pkg-config openssl glib gtk3 libsoup_3 webkitgtk_4_1 cairo pango gdk-pixbuf atk
+          pkg-config openssl glib gtk3 libsoup_3 webkitgtk_4_1 cairo pango gdk-pixbuf atk xdotool
         ])
         ++ pkgs.lib.optionals pkgs.stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [
           SystemConfiguration IOKit Carbon WebKit Security Cocoa

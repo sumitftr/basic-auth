@@ -1,30 +1,30 @@
 [workspace]
 resolver = "3"
-members = [ "components", "database", "server", "shared", "ui", "util", "app" ]
+members = ["app", "components", "database", "server", "shared", "pages", "util"]
 exclude = []
-default-members = [ "app" ]
+default-members = ["app"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-authors = ["Sumit Modak <sumitftr@proton.me>"]
+authors = ["Sumit Modak <sumitpsm@proton.me>"]
 repository = "https://codeberg.org/sumitftr/axum-dioxus"
 license = "MIT"
 readme = "README.md"
 
 [workspace.dependencies]
 components = { path = "./components" }
-database = { path = "./database" }
-server = { path = "./server"}
-shared = { path = "./shared" }
-ui = { path = "./ui" }
-util = { path = "./util" }
+database   = { path = "./database" }
+pages      = { path = "./pages" }
+server     = { path = "./server"}
+shared     = { path = "./shared" }
+util       = { path = "./util" }
 
 axum       = { version = "0.8", features = ["http2", "macros", "multipart", "ws"] }
 axum-extra = { version = "0.12", features = ["erased-json"] }
 base64     = { version = "0.22" }
 bytes      = { version = "1" }
-const-hex  = { version = "1.17", features = ["alloc"] }
+const-hex  = { version = "1", features = ["alloc"] }
 celes      = { version = "2" }
 dioxus     = { version = "0.7", features = ["router", "fullstack", "cli-config"] }
 dotenv     = { version = "0.15" }
